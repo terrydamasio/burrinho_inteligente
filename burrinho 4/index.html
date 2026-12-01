@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrinho Inteligente — Nova partida</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <script src="js/pecas-dom.js" defer></script>
+  <script src="js/inicio.js" defer></script>
+</head>
+<body class="pagina-inicio">
+  <header class="abertura">
+    <div class="decoracao" id="decoracao" aria-hidden="true"></div>
+    <h1>Burrinho Inteligente</h1>
+    <p class="chamada">Dominó às cegas para 2 a 4 pessoas na mesma tela. Puxe, escolha o lado e torça para encaixar.</p>
+  </header>
+
+  <main class="inicio">
+    <form class="cartao config" id="config" action="jogo.html" method="get" novalidate>
+      <div class="cabecalho-cartao">
+        <h2>Quem vai jogar</h2>
+        <span class="contagem" id="contagemJogadores"></span>
+      </div>
+
+      <ul class="lista-jogadores" id="listaJogadores"></ul>
+
+      <button type="button" class="botao secundario" id="addJogador">Adicionar jogador</button>
+
+      <label class="campo-rodadas" for="rodadas">
+        <span>
+          <strong>Rodadas</strong>
+          <small>Cada rodada é uma jogada de cada pessoa.</small>
+        </span>
+        <input type="number" id="rodadas" name="rodadas" min="1" max="99" value="10" inputmode="numeric">
+      </label>
+
+      <p class="erro" id="erro" role="alert"></p>
+
+      <button type="submit" class="botao principal grande">Começar partida</button>
+    </form>
+
+    <section class="cartao regras" aria-labelledby="tituloRegras">
+      <h2 id="tituloRegras">Como se joga</h2>
+      <ol>
+        <li>Na sua vez, puxe uma peça do monte sem ver qual é.</li>
+        <li>Escolha por onde ela vai tentar entrar na fila: pelo início ou pelo fim.</li>
+        <li>A peça percorre a fila nessa direção e entra no primeiro lugar onde serve — numa ponta ou entre duas peças que ela liga.</li>
+        <li>Entrou antes da primeira peça: 2 pontos. Depois da última: 1 ponto. Entre duas peças: 1 ponto para cada peça que ficou entre ela e a ponta oposta à que você escolheu. A peça que abre a mesa não pontua.</li>
+        <li>Não encaixou? A peça volta ao monte e você não pontua.</li>
+        <li>A partida acaba quando o monte esvazia, quando as rodadas terminam ou quando nenhuma peça do monte serve mais. Vence quem somar mais pontos.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

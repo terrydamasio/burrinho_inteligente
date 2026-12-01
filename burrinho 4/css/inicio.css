@@ -1,0 +1,129 @@
+/* ===== Página inicial ===== */
+.abertura {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 28px;
+  text-align: center;
+}
+.decoracao {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  min-height: 56px;
+}
+.decoracao .peca { animation: tombar .7s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 50% 100%; }
+.decoracao .peca:nth-child(2) { margin-top: 10px; }
+@keyframes tombar {
+  from { opacity: 0; transform: translateY(-40px) rotate(-90deg); }
+  to   { opacity: 1; transform: none; }
+}
+.abertura h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  letter-spacing: -.01em;
+  color: var(--marfim);
+  text-shadow: 0 3px 0 var(--madeira);
+}
+.chamada {
+  max-width: 34em;
+  margin: 12px auto 0;
+  color: var(--tinta-suave);
+  font-size: 1.08rem;
+}
+
+.inicio {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 760px) { .inicio { grid-template-columns: 1fr; } }
+
+/* ---- formulário ---- */
+.config {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 4px solid var(--latao);
+}
+.cabecalho-cartao { display: flex; justify-content: space-between; align-items: baseline; }
+
+.lista-jogadores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.jogador {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-left: 5px solid var(--cor);
+  border-radius: 8px;
+  padding: 6px 6px 6px 12px;
+  transition: border-color .25s;
+}
+.jogador:focus-within { border-color: var(--cor); }
+.jogador input {
+  flex: 1;
+  min-width: 0;
+  font: 600 1.05rem/1.2 var(--texto);
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  padding: 8px 4px;
+}
+.jogador input::placeholder { color: var(--tinta-suave); font-weight: 400; }
+.jogador input:focus { outline: none; }
+.remover {
+  width: 34px; height: 34px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta-suave);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.remover:hover:not(:disabled) { background: rgba(255, 255, 255, .08); color: var(--tinta); }
+.remover:disabled { opacity: .25; cursor: not-allowed; }
+
+.jogador.entrando { animation: entrar .3s ease-out; }
+.jogador.saindo { animation: sair .25s ease-in forwards; }
+@keyframes entrar { from { opacity: 0; transform: translateX(-16px); } }
+@keyframes sair { to { opacity: 0; transform: translateX(24px); } }
+
+#addJogador { align-self: flex-start; }
+
+.campo-rodadas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+.campo-rodadas span { display: flex; flex-direction: column; }
+.campo-rodadas input {
+  width: 88px;
+  font: 700 1.2rem/1 var(--texto);
+  text-align: center;
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 10px 6px;
+}
+
+.erro { color: var(--erro); margin: 0; min-height: 1.5em; font-size: .95rem; }
+
+/* ---- regras ---- */
+.regras {
+  background: linear-gradient(var(--feltro), #175a44);
+  border: 10px solid var(--madeira);
+  border-radius: 14px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .35);
+}
+.regras h2 { margin-bottom: 10px; }
+.regras ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+.regras li::marker { font-family: var(--titulo); color: var(--latao); font-weight: 700; }

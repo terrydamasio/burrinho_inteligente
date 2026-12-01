@@ -1,0 +1,7 @@
+.tools/
+node_modules/
+dist/
+target/
+*.db
+data/
+.DS_Store

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrinho Inteligente — Partida</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/jogo.css">
+  <script src="js/modelo.js" defer></script>
+  <script src="js/pecas-dom.js" defer></script>
+  <script src="js/jogo.js" defer></script>
+</head>
+<body class="pagina-jogo">
+  <header class="topo">
+    <span class="marca">Burrinho Inteligente</span>
+    <span class="rodada" id="rodada">Rodada 1</span>
+    <button type="button" class="botao secundario pequeno" id="sair">Sair da partida</button>
+  </header>
+
+  <!-- Aparece só se a página for aberta sem os nomes dos jogadores -->
+  <section class="sem-jogadores cartao" id="semJogadores" hidden>
+    <h1>Faltam os jogadores</h1>
+    <p>Esta página precisa dos nomes de 2 a 4 jogadores. Comece pela tela inicial.</p>
+    <a class="botao principal" href="index.html">Ir para a tela inicial</a>
+  </section>
+
+  <main class="mesa" id="mesa">
+    <!-- Tabuleiro -->
+    <section class="feltro" aria-labelledby="tituloTabuleiro">
+      <div class="cabecalho-area">
+        <h2 id="tituloTabuleiro">Mesa</h2>
+        <span class="pontas"><span>Início</span><span id="qtdTabuleiro">0 peças</span><span>Fim</span></span>
+      </div>
+      <div class="fila" id="tabuleiro" aria-live="polite"></div>
+    </section>
+
+    <!-- Painel da vez -->
+    <aside class="painel cartao" id="painel" aria-label="Painel da jogada">
+      <div class="vez" id="faixaVez">
+        <span class="vez-rotulo" id="rotuloVez">Vez de</span>
+        <strong class="vez-nome" id="nomeVez">—</strong>
+      </div>
+
+      <div class="jogada">
+        <div class="slot" id="slot"></div>
+        <div class="resultado">
+          <span class="resultado-titulo" id="resultado">Puxe uma peça</span>
+          <span class="resultado-detalhe" id="detalhe">Ela fica virada até você escolher o lado.</span>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="botao principal largo" id="btnPuxar">Puxar peça <kbd>Espaço</kbd></button>
+        <button type="button" class="botao jogar" id="btnInicio"><kbd>←</kbd> Pelo início</button>
+        <button type="button" class="botao jogar" id="btnFim">Pelo fim <kbd>→</kbd></button>
+      </div>
+      <p class="aviso" id="aviso" role="alert"></p>
+
+      <h2 class="titulo-placar">Placar</h2>
+      <table class="placar">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Jogador</th><th scope="col">Encaixes</th><th scope="col">Pontos</th></tr>
+        </thead>
+        <tbody id="placar"></tbody>
+      </table>
+    </aside>
+
+    <!-- Monte -->
+    <section class="monte cartao" aria-labelledby="tituloMonte">
+      <div class="cabecalho-area">
+        <div class="pilha" id="pilha" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h2 id="tituloMonte">Peças que faltam puxar</h2>
+        <span class="contagem" id="qtdMonte">28</span>
+      </div>
+      <ul class="lista-monte" id="monte"></ul>
+    </section>
+
+    <!-- Histórico -->
+    <section class="historico cartao" aria-labelledby="tituloHistorico">
+      <div class="cabecalho-area">
+        <h2 id="tituloHistorico">Últimas jogadas</h2>
+        <span class="contagem" id="infoHistorico">nenhuma ainda</span>
+      </div>
+      <div class="rolagem">
+        <table class="tabela-historico">
+          <thead>
+            <tr><th scope="col">Nº</th><th scope="col">Rodada</th><th scope="col">Jogador</th><th scope="col">Peça</th><th scope="col">Lado</th><th scope="col">Resultado</th></tr>
+          </thead>
+          <tbody id="historico">
+            <tr class="vazia"><td colspan="6">As jogadas aparecem aqui.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="fim cartao" id="dialogoFim" aria-labelledby="fimTitulo">
+    <h2 id="fimTitulo">Fim de partida</h2>
+    <p id="fimMotivo"></p>
+    <ol class="ranking" id="ranking"></ol>
+    <div class="fim-acoes">
+      <button type="button" class="botao principal" id="jogarDeNovo">Jogar de novo</button>
+      <button type="button" class="botao secundario" id="trocarJogadores">Trocar jogadores</button>
+    </div>
+  </dialog>
+</body>
+</html>

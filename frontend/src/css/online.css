@@ -1,0 +1,136 @@
+/* ===== Acréscimos da versão online (React) — mesmo padrão visual da AV1 ===== */
+
+/* atrasos da decoração (antes vinham do JS) */
+.decoracao .peca:nth-child(2) { animation-delay: 140ms; }
+.decoracao .peca:nth-child(3) { animation-delay: 280ms; }
+.abertura.compacta { padding-bottom: 18px; }
+.abertura.compacta h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+
+/* ---- barra do usuário ---- */
+.barra-usuario {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.barra-usuario .quem { margin-right: auto; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.botao.secundario.ativo { border-color: var(--latao); color: var(--latao); }
+.status-conexao { width: 10px; height: 10px; border-radius: 50%; background: var(--erro); box-shadow: 0 0 0 3px rgba(255, 143, 125, .2); }
+.status-conexao.online { background: var(--ok); box-shadow: 0 0 0 3px rgba(127, 224, 166, .2); }
+
+/* ---- telas de conta ---- */
+.conta { max-width: 440px; margin: 0 auto; padding: 0 20px 56px; }
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo > span { font-weight: 600; }
+.campo input,
+.campo-codigo {
+  font: 600 1.05rem/1.2 var(--texto);
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 11px 12px;
+  transition: border-color .2s;
+}
+.campo input:focus, .campo-codigo:focus { outline: none; border-color: var(--latao); }
+.sucesso { color: var(--ok); margin: 0; }
+.links-conta { display: flex; justify-content: space-between; gap: 12px; }
+.link {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--latao);
+  font: 600 .95rem/1.2 var(--texto);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.erro.treme, .aviso.treme { animation: recusar .4s; }
+
+/* ---- salas ---- */
+.linha-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.linha-form .campo-rodadas { flex: 1; border-top: 0; padding-top: 0; }
+.entrar-codigo { padding-top: 14px; border-top: 1px solid var(--linha); }
+.campo-codigo { width: 8.5em; text-transform: uppercase; letter-spacing: .25em; text-align: center; }
+.subtitulo { padding-top: 14px; border-top: 1px solid var(--linha); }
+.vazio, .dica, .espera { color: var(--tinta-suave); margin: 0; }
+.espera { font-style: italic; }
+.codigo-sala {
+  font-family: var(--titulo);
+  letter-spacing: .12em;
+  color: var(--latao);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.codigo-sala.grande { font-size: 1.3rem; }
+.lista-salas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sala-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-left: 5px solid var(--latao);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.sala-item.entrando, .jogador.entrando { animation: entrar .3s ease-out; }
+.sala-info { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.nome-membro { flex: 1; font: 600 1.05rem/1.2 var(--texto); padding: 8px 4px; }
+.etiqueta {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--tinta-suave);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.etiqueta.fora { color: var(--erro); border-color: var(--erro); }
+
+/* ---- minhas partidas ---- */
+.partidas { max-width: 960px; margin: 0 auto; padding: 20px 20px 56px; }
+.participantes { display: flex; flex-wrap: wrap; gap: 4px 14px; white-space: normal !important; }
+.participante { display: inline-flex; align-items: center; }
+.participante small { margin-left: 4px; }
+.participante.vencedor { color: var(--latao); font-weight: 700; }
+
+/* ---- partida ---- */
+.pagina-jogo { min-height: 100vh; outline: none; }
+.carregando { text-align: center; margin-top: 30vh; color: var(--tinta-suave); }
+.sala-topo { color: var(--tinta-suave); font-size: .9rem; }
+.confirmar-saida { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--erro); flex-wrap: wrap; }
+.acoes.aguardando-lado .botao.jogar { animation: chamar 1.4s ease-in-out infinite; }
+.painel .espera { margin: -6px 0 0; }
+
+/* peça chegando do monte ao slot, subindo para a mesa ou descendo para o monte (sem medir o DOM) */
+.peca.chegando { animation: chegar .55s cubic-bezier(.33, .66, .4, 1); }
+@keyframes chegar {
+  from { opacity: 0; transform: translate(-60px, 120px) rotate(-25deg) scale(.45); }
+}
+.peca.subindo { animation: subir .35s ease-in forwards; }
+@keyframes subir { to { opacity: 0; transform: translateY(-60px) rotate(90deg) scale(1.2); } }
+.peca.descendo { animation: descer .35s ease-in forwards; }
+@keyframes descer { to { opacity: 0; transform: translateY(80px) scale(.35); } }
+
+/* janela de fim (substitui o <dialog>) */
+.fundo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 15, 12, .72);
+}
+.fundo-modal .fim { animation: aparecer .35s ease-out; }
+.fim small { display: block; margin-top: 12px; }
